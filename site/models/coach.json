@@ -1,0 +1,65 @@
+{
+  "corpus": {
+    "photos": 9912,
+    "source": "PetFinder.my Pawpularity (real shelter photos)"
+  },
+  "photos": 9912,
+  "resolution": 192,
+  "measured": [
+    "edge_energy",
+    "contrast",
+    "brightness",
+    "dark_frac",
+    "subject_fill",
+    "centre_brightness"
+  ],
+  "measurements_validated": [
+    "edge_energy",
+    "contrast",
+    "brightness",
+    "dark_frac",
+    "subject_fill"
+  ],
+  "measurements_dropped": [
+    "centre_brightness"
+  ],
+  "thresholds": {
+    "edge_energy": 0.019286,
+    "contrast": 0.186642,
+    "brightness": 0.403693,
+    "dark_frac": 0.082878,
+    "subject_fill": 0.533244,
+    "centre_brightness": 0.379699
+  },
+  "percentiles_used": {
+    "edge_energy": 25,
+    "contrast": 20,
+    "brightness": 20,
+    "dark_frac": 20,
+    "subject_fill": 25,
+    "centre_brightness": 25
+  },
+  "sample": {
+    "id": "6b0da7b0a956eb90c7d0c95d6c9e57a6",
+    "image": "img/coach_sample.jpg",
+    "python_measurements": {
+      "edge_energy": 0.015539,
+      "contrast": 0.190956,
+      "brightness": 0.501533,
+      "dark_frac": 0.097114,
+      "subject_fill": 0.58903,
+      "centre_brightness": 0.386783
+    }
+  },
+  "claims": {
+    "makes": [
+      "measurements of the photograph",
+      "an actionable fix list"
+    ],
+    "does_not_make": [
+      "any prediction of appeal, likes or adoption speed"
+    ],
+    "why": "An appeal model was trained on the same real photos and failed honestly: R2 <= 0 for both the 12 published flags and 29 cheap pixel features. So the product measures, and refuses to predict."
+  },
+  "validated_by": "controlled degradation test - one driver at a time (Gaussian blur, exposure shift, subject scaled down, subject moved off-centre). Only measurements that recover the known ordering are allowed to give advice."
+}

@@ -1,0 +1,179 @@
+{
+  "component": "photo_coach",
+  "resolution": 192,
+  "replaces": "appeal ranker (dropped: r2 <= 0 on both flags and pixel features)",
+  "v1_postmortem": {
+    "measured_at": 64,
+    "gate_passed": "2/6",
+    "findings": [
+      "sharpness is invisible at 64x64 -- downscaling removes the frequencies blur destroys",
+      "the v1 crop driver re-normalised the frame and never tested the subject-fill claim"
+    ],
+    "fix": "measure at 192px; vary one driver at a time, each the transformation its advice is about"
+  },
+  "claims_it_makes": [
+    "measurements of the photograph",
+    "an actionable fix list"
+  ],
+  "claims_it_does_not_make": [
+    "no prediction of appeal, likes or adoption speed"
+  ],
+  "ground_truth_test": [
+    {
+      "measurement": "edge_energy",
+      "driven_by": "blur_sigma",
+      "expected_sign": -1,
+      "per_photo_mean_spearman": -1.0,
+      "pooled_spearman": -0.3724,
+      "pct_change_at_strongest_level": -23.49,
+      "n_photos": 200,
+      "n_variants": 600,
+      "passes_gate": true
+    },
+    {
+      "measurement": "contrast",
+      "driven_by": "blur_sigma",
+      "expected_sign": -1,
+      "per_photo_mean_spearman": -1.0,
+      "pooled_spearman": -0.051,
+      "pct_change_at_strongest_level": 13.81,
+      "n_photos": 200,
+      "n_variants": 600,
+      "passes_gate": true
+    },
+    {
+      "measurement": "brightness",
+      "driven_by": "exposure_ev",
+      "expected_sign": 1,
+      "per_photo_mean_spearman": 1.0,
+      "pooled_spearman": 0.6077,
+      "pct_change_at_strongest_level": -29.74,
+      "n_photos": 200,
+      "n_variants": 400,
+      "passes_gate": true
+    },
+    {
+      "measurement": "dark_frac",
+      "driven_by": "exposure_ev",
+      "expected_sign": -1,
+      "per_photo_mean_spearman": -1.0,
+      "pooled_spearman": -0.3929,
+      "pct_change_at_strongest_level": 72.63,
+      "n_photos": 200,
+      "n_variants": 400,
+      "passes_gate": true
+    },
+    {
+      "measurement": "subject_fill",
+      "driven_by": "subject_scale",
+      "expected_sign": 1,
+      "per_photo_mean_spearman": 0.805,
+      "pooled_spearman": 0.6766,
+      "pct_change_at_strongest_level": 9.44,
+      "n_photos": 200,
+      "n_variants": 600,
+      "passes_gate": true
+    },
+    {
+      "measurement": "centre_brightness",
+      "driven_by": "subject_offset",
+      "expected_sign": -1,
+      "per_photo_mean_spearman": 0.0,
+      "pooled_spearman": 0.0,
+      "pct_change_at_strongest_level": 9.1,
+      "n_photos": 200,
+      "n_variants": 400,
+      "passes_gate": false
+    }
+  ],
+  "measurements_validated": [
+    "edge_energy",
+    "contrast",
+    "brightness",
+    "dark_frac",
+    "subject_fill"
+  ],
+  "measurements_dropped": [
+    "centre_brightness"
+  ],
+  "flag_crosscheck": [
+    {
+      "measurement": "edge_energy",
+      "flag": "Blur",
+      "spearman": -0.0875
+    },
+    {
+      "measurement": "contrast",
+      "flag": "Blur",
+      "spearman": -0.0383
+    },
+    {
+      "measurement": "contrast",
+      "flag": "Info",
+      "spearman": 0.0956
+    },
+    {
+      "measurement": "brightness",
+      "flag": "Info",
+      "spearman": 0.0762
+    },
+    {
+      "measurement": "brightness",
+      "flag": "Occlusion",
+      "spearman": -0.0955
+    },
+    {
+      "measurement": "dark_frac",
+      "flag": "Info",
+      "spearman": -0.0355
+    },
+    {
+      "measurement": "dark_frac",
+      "flag": "Occlusion",
+      "spearman": 0.1058
+    },
+    {
+      "measurement": "subject_fill",
+      "flag": "Subject Focus",
+      "spearman": -0.0267
+    },
+    {
+      "measurement": "subject_fill",
+      "flag": "Near",
+      "spearman": 0.0111
+    },
+    {
+      "measurement": "centre_brightness",
+      "flag": "Subject Focus",
+      "spearman": 0.0772
+    }
+  ],
+  "flag_crosscheck_max_abs_rho": 0.1058,
+  "thresholds": {
+    "edge_energy": 0.019286,
+    "contrast": 0.186642,
+    "brightness": 0.403693,
+    "dark_frac": 0.082878,
+    "subject_fill": 0.533244,
+    "centre_brightness": 0.379699
+  },
+  "percentiles_used": {
+    "edge_energy": 25,
+    "contrast": 20,
+    "brightness": 20,
+    "dark_frac": 20,
+    "subject_fill": 25,
+    "centre_brightness": 25
+  },
+  "photos": 9912,
+  "issues_distribution": {
+    "0": 4507,
+    "1": 2866,
+    "2": 1664,
+    "3": 772,
+    "4": 103
+  },
+  "photos_with_actionable_fix": 5405,
+  "pct_with_actionable_fix": 54.53,
+  "mean_score": 85.6
+}

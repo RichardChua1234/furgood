@@ -23,21 +23,36 @@
 </header>
 
 <main>
-  <!-- 1. APPEAL + FEATURED -->
+  <!-- 1. FAIRNESS QUEUE + FEATURED -->
   <section class="card">
     <h2>1 · Today's featured pets</h2>
-    <p class="muted">The appeal model ranks every waiting pet on 12 photo-composition signals and features
-      the top 10 — because the pet a visitor sees first is the pet that gets the donation.</p>
+    <p class="muted">No appeal model here, on purpose. One was trained on real shelter photos and failed
+      honestly — it could not beat predicting the average. So pets are not ranked by guessed appeal:
+      they are ranked by <strong>how long they have waited</strong>, a number we actually know.</p>
     <div class="row">
-      <button id="btn-rank" class="primary">Score the gallery (runs in your browser)</button>
+      <button id="btn-rank" class="primary">Build the fairness queue (runs in your browser)</button>
       <span id="rank-note" class="muted"></span>
     </div>
     <div id="gallery" class="gallery"></div>
   </section>
 
+  <!-- 1b. PHOTO COACH — measurement, not prediction -->
+  <section class="card" id="coach">
+    <h2>2 · Photo Coach</h2>
+    <p class="muted">We can't tell a shelter which photo visitors will love — nobody honestly can at zero
+      cost per image. But we <em>can</em> measure the photograph, and say what to fix. This runs in your
+      browser on a real photo, and prints its own working next to the Python numbers so you can check it.</p>
+    <div class="row">
+      <button id="btn-coach" class="primary">Measure this photo (runs in your browser)</button>
+      <span id="coach-note" class="muted"></span>
+    </div>
+    <img id="coach-photo" class="coach-photo" src="img/coach_sample.jpg" alt="a real shelter photo">
+    <div id="coach-out"></div>
+  </section>
+
   <!-- 2. COMMUNITY ENGAGEMENT + ABUSE FILTER -->
   <section class="card">
-    <h2>2 · Claim a sponsor-funded micro-donation</h2>
+    <h2>3 · Claim a sponsor-funded micro-donation</h2>
     <p class="muted">A share, a quiz or a photo upload earns 25¢ from a sponsor — <strong>but only for a
       verified human</strong>. Drag the signals or load a preset to see the credibility model decide.</p>
     <div class="row">
@@ -51,7 +66,7 @@
 
   <!-- 3. PROPENSITY -->
   <section class="card">
-    <h2>3 · Who should see the ask?</h2>
+    <h2>4 · Who should see the ask?</h2>
     <p class="muted">Interrupting every visitor burns goodwill. The propensity model decides who is worth
       asking, so 1,000 asks raise 3.9× what an untargeted ask would.</p>
     <div class="row">
@@ -65,7 +80,7 @@
 
   <!-- 4. PREMIUM -->
   <section class="card">
-    <h2>4 · Premium micro-tool</h2>
+    <h2>5 · Premium micro-tool</h2>
     <p class="muted">A S$2 adoption-page and portrait builder that owners happily pay for. Recurring,
       voluntary revenue that does not depend on a sponsor.</p>
     <div class="row">
@@ -76,7 +91,7 @@
 
   <!-- 5. LEDGER -->
   <section class="card">
-    <h2>5 · Money trail</h2>
+    <h2>6 · The money trail</h2>
     <p class="muted">Every simulated payment lands in one ledger, and the payout report shows exactly what a
       shelter treasurer would receive.</p>
     <div class="row">
@@ -91,6 +106,7 @@
 <footer class="foot">
   <span>Fur Good · Kaggle “PetFinder.my – AI Fur Good” · MIT licensed · no real payments, ever</span>
 </footer>
-<script src="app.js"></script>
+<script src="api.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

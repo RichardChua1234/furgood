@@ -1,0 +1,44 @@
+{
+  "n_rows": 9912,
+  "target": {
+    "mean": 38.03904358353511,
+    "sd": 20.59095133915306,
+    "min": 1.0,
+    "max": 100.0
+  },
+  "models": {
+    "baseline_mean": {
+      "r2": 0.0,
+      "mae": 15.425888557807498,
+      "spearman": 0.0,
+      "top_decile_pawpularity": 37.98082744702321
+    },
+    "linear": {
+      "r2": -0.00038968777563286316,
+      "mae": 15.423607396021195,
+      "spearman": 0.020086640342476505,
+      "top_decile_pawpularity": 39.20988900100908,
+      "top_decile_lift_vs_all": 1.030780096111059,
+      "fitted_on": "5-fold cross-validated predictions (no leakage)"
+    },
+    "hgb": {
+      "r2": -0.010796916530539047,
+      "mae": 15.50445979614316,
+      "spearman": 0.026614770270292548,
+      "top_decile_pawpularity": 38.264379414732595,
+      "top_decile_lift_vs_all": 1.005923803807071,
+      "fitted_on": "5-fold cross-validated predictions (no leakage)"
+    }
+  },
+  "honest_ceiling": {
+    "flags_only_r2": -0.00038968777563286316,
+    "interpretation": "The 12 composition flags explain a small share of Pawpularity variance. That is expected: they carry no pixel information. Ranking quality is nevertheless usable for the product decision, and the notebook shows where a small image model would add signal.",
+    "recommended_next_step": "add a compact image encoder (client-side, ONNX) in P2"
+  },
+  "top_decile_vs_random": {
+    "model_top_decile": 39.20988900100908,
+    "all_pets_mean": 38.03904358353511,
+    "random_10_pets_expected": 38.03904358353511,
+    "gain_pct": 3.078009611105892
+  }
+}

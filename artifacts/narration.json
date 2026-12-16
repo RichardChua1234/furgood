@@ -1,0 +1,38 @@
+[
+  [
+    "01_hero",
+    "This is Fur Good, a working fundraising system for PetFinder.my, shelters and individual rescuers. It turns everyday pet-lover moments into money, with machine learning doing real work at every step, at a running cost a shelter can actually afford. Everything you are about to see is the live system, not a mock-up."
+  ],
+  [
+    "02_gallery_ranked",
+    "Now the featured gallery. This is where most projects would show a model that predicts which pet you will click on. We built that model, tested it on ten thousand real shelter photos, and it failed. It could not beat guessing the average. So we deleted it. This gallery ranks by the one number we actually know: how long the pet has been waiting. Longest wait, featured first. It runs in the visitor's browser, and it costs nothing."
+  ],
+  [
+    "02b_photo_coach",
+    "What we can honestly do is measure the photograph. This is a real shelter photo. The browser draws it to a canvas, measures sharpness, exposure, contrast, and how much of the frame the animal actually fills, and compares each one against floors set by nine thousand real photos. Then it says what to fix. It even prints the Python numbers beside its own, so you can check the arithmetic. It measures the photo. It never claims to know how the photo will be received."
+  ],
+  [
+    "03_claim_human_accepted",
+    "Next, community actions. A share, a quiz or a photo upload earns twenty-five cents from a sponsor, but only for a verified human. Here is a genuine supporter: bot probability zero percent, action accepted, and the sponsor is billed."
+  ],
+  [
+    "04_claim_bot_rejected",
+    "Now the same claim from a click farm. Thirty-four actions in twenty-four hours, nine devices, a headless browser, and an account created twenty seconds ago. The credibility model flags it as certainly automated: above ninety-nine percent. No sponsor is billed. That is the abuse filtering the brief asks for, and it protects donor trust."
+  ],
+  [
+    "05_ask_warm",
+    "The money question: who should see the ask? Asking everyone burns goodwill. This visitor viewed nine pages, read the story to the end, and has donated before. The propensity model says show the ask, and suggests twenty-five dollars."
+  ],
+  [
+    "06_ask_cold",
+    "This visitor bounced after one page and six seconds. The model says do not interrupt them. Asking only the most likely slice of visitors raises three point nine times more per ask than asking everyone."
+  ],
+  [
+    "07_premium_checkout",
+    "Sponsors can only do so much, so there is a paid micro-tool as well: a two-dollar adoption-page and portrait builder that pet owners willingly buy. Checkout is simulated. No real money moves, and no card details are ever collected."
+  ],
+  [
+    "08_ledger",
+    "Every simulated payment lands in one ledger, and the payout report shows exactly what a shelter treasurer would receive. Total running cost: one small server and one SQLite file. No model APIs, no GPU, no per-request inference bill."
+  ]
+]

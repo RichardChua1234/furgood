@@ -1,0 +1,40 @@
+{
+  "n_rows": 9912,
+  "target_mean": 38.03904358353511,
+  "models": {
+    "baseline_mean": {
+      "r2": 0.0,
+      "mae": 15.425888557807498,
+      "spearman": 0.0,
+      "top_decile_pawpularity": 38.03904358353511,
+      "features": "none"
+    },
+    "flags_only_linear": {
+      "n_features": 12,
+      "r2": -0.00038904801440642345,
+      "mae": 15.423602326455613,
+      "spearman": 0.020085645167597303,
+      "top_decile_pawpularity": 39.20988900100908,
+      "top_decile_lift_vs_random_pct": 3.078009611105892,
+      "fitted_on": "5-fold cross-validated predictions"
+    },
+    "imagefeat_linear": {
+      "n_features": 29,
+      "r2": -0.0026444196701049805,
+      "mae": 15.46302604675293,
+      "spearman": 0.0159142621676617,
+      "top_decile_pawpularity": 38.80524722502523,
+      "top_decile_lift_vs_random_pct": 2.014255799590514,
+      "fitted_on": "5-fold cross-validated predictions"
+    },
+    "imagefeat_hgb": {
+      "n_features": 29,
+      "r2": -0.06684466829735425,
+      "mae": 16.022544551858495,
+      "spearman": -0.0030910250647430593,
+      "top_decile_pawpularity": 37.48839556004037,
+      "top_decile_lift_vs_random_pct": -1.4475864049670495,
+      "fitted_on": "5-fold cross-validated predictions"
+    }
+  }
+}

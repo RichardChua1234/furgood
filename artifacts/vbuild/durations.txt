@@ -1,0 +1,9 @@
+01_hero 18.393
+02_gallery_ranked 29.574
+02b_photo_coach 24.838
+03_claim_human_accepted 14.570
+04_claim_bot_rejected 18.334
+05_ask_warm 18.464
+06_ask_cold 11.011
+07_premium_checkout 15.711
+08_ledger 18.598
