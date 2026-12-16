@@ -1,0 +1,11 @@
+# Local development stack (the Kaggle notebook uses Kaggle's preinstalled versions)
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.5
+Pillow>=10.0
+
+# P1 (photo-appeal model) — needed once the starter datasets are downloaded
+# torch>=2.5
+# torchvision>=0.20
+# onnx>=1.17
+# onnxruntime>=1.20

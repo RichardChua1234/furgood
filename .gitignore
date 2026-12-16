@@ -1,0 +1,13 @@
+# Competition data (3.5 GB): never committed — Kaggle rules keep it inside Kaggle
+data/raw/
+
+# Synthetic data is *generated*, not stored: reproduce with `python -m furgood.synth`
+data/synthetic/*.csv
+
+# Local runtime state
+app/*.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/

@@ -1,0 +1,60 @@
+{
+  "name": "propensity",
+  "trained_on": "60,000 rows \u00b7 synthetic (documented generator, synth.py)",
+  "features": [
+    "pages_viewed",
+    "seconds_on_page",
+    "viewed_pet_profile",
+    "returning_visitor",
+    "prior_donations",
+    "appeal_score_of_pet",
+    "referral_social",
+    "referral_email",
+    "is_mobile",
+    "hour_of_day_evening",
+    "story_read_to_end"
+  ],
+  "scaler_mean": [
+    3.5084,
+    47.49274611,
+    0.429,
+    0.19163333,
+    0.29603333,
+    0.54587099,
+    0.30248333,
+    0.11981667,
+    0.62231667,
+    0.42215,
+    0.19125
+  ],
+  "scaler_scale": [
+    2.5688122,
+    51.27668013,
+    0.49493333,
+    0.39358608,
+    0.61416415,
+    0.21431413,
+    0.45933339,
+    0.32474703,
+    0.48480783,
+    0.49390219,
+    0.39328544
+  ],
+  "coef": [
+    0.57691642,
+    0.47457228,
+    0.63343971,
+    0.41480172,
+    1.80138464,
+    0.90201814,
+    0.2158934,
+    0.24352204,
+    -0.08044215,
+    0.14719302,
+    0.41634216
+  ],
+  "intercept": -1.1186520984892112,
+  "threshold": 0.12343626032538195,
+  "threshold_policy": "recall-first at usable precision: show the ask to the top slice, not everyone",
+  "direction": "higher score = more likely to give"
+}

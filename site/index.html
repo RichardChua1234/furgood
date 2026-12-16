@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fur Good — AI fundraising for shelters &amp; rescuers</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">FG</span>
+    <div>
+      <h1>Fur Good</h1>
+      <p class="tag">Turning everyday pet-lover moments into funding for food, rescue and vet care</p>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="pill">client-side inference</span>
+    <span class="pill">sandbox payments</span>
+    <span class="pill" id="model-status">models: …</span>
+  </div>
+</header>
+
+<main>
+  <!-- 1. APPEAL + FEATURED -->
+  <section class="card">
+    <h2>1 · Today's featured pets</h2>
+    <p class="muted">The appeal model ranks every waiting pet on 12 photo-composition signals and features
+      the top 10 — because the pet a visitor sees first is the pet that gets the donation.</p>
+    <div class="row">
+      <button id="btn-rank" class="primary">Score the gallery (runs in your browser)</button>
+      <span id="rank-note" class="muted"></span>
+    </div>
+    <div id="gallery" class="gallery"></div>
+  </section>
+
+  <!-- 2. COMMUNITY ENGAGEMENT + ABUSE FILTER -->
+  <section class="card">
+    <h2>2 · Claim a sponsor-funded micro-donation</h2>
+    <p class="muted">A share, a quiz or a photo upload earns 25¢ from a sponsor — <strong>but only for a
+      verified human</strong>. Drag the signals or load a preset to see the credibility model decide.</p>
+    <div class="row">
+      <button data-preset="human" class="ghost">Load: genuine supporter</button>
+      <button data-preset="bot" class="ghost danger">Load: farm</button>
+      <button id="btn-claim" class="primary">Submit claim</button>
+    </div>
+    <div id="claim-signals" class="signals"></div>
+    <div id="claim-result" class="result"></div>
+  </section>
+
+  <!-- 3. PROPENSITY -->
+  <section class="card">
+    <h2>3 · Who should see the ask?</h2>
+    <p class="muted">Interrupting every visitor burns goodwill. The propensity model decides who is worth
+      asking, so 1,000 asks raise 3.9× what an untargeted ask would.</p>
+    <div class="row">
+      <button data-preset-visitor="warm" class="ghost">Load: engaged visitor</button>
+      <button data-preset-visitor="cold" class="ghost">Load: bounce</button>
+      <button id="btn-ask" class="primary">Decide</button>
+    </div>
+    <div id="visitor-signals" class="signals"></div>
+    <div id="ask-result" class="result"></div>
+  </section>
+
+  <!-- 4. PREMIUM -->
+  <section class="card">
+    <h2>4 · Premium micro-tool</h2>
+    <p class="muted">A S$2 adoption-page and portrait builder that owners happily pay for. Recurring,
+      voluntary revenue that does not depend on a sponsor.</p>
+    <div class="row">
+      <button id="btn-buy" class="primary">Buy adoption-page pack (S$2.00, sandbox)</button>
+    </div>
+    <div id="buy-result" class="result"></div>
+  </section>
+
+  <!-- 5. LEDGER -->
+  <section class="card">
+    <h2>5 · Money trail</h2>
+    <p class="muted">Every simulated payment lands in one ledger, and the payout report shows exactly what a
+      shelter treasurer would receive.</p>
+    <div class="row">
+      <button id="btn-refresh" class="ghost">Refresh ledger</button>
+      <span id="totals" class="muted"></span>
+    </div>
+    <table class="ledger"><thead><tr><th>When</th><th>Type</th><th>Amount</th><th>Beneficiary</th><th>Detail</th></tr></thead>
+      <tbody id="ledger-body"></tbody></table>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Fur Good · Kaggle “PetFinder.my – AI Fur Good” · MIT licensed · no real payments, ever</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
