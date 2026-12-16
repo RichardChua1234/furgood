@@ -10,6 +10,10 @@ Submission for **[PetFinder.my - AI Fur Good](https://www.kaggle.com/competition
 **Live demo: <https://richardchua1234.github.io/furgood/>** — open it and click; every verdict is computed
 in your browser from the exported models. No sign-in, no card, nothing to install.
 
+**Demo video (2:52): <https://youtu.be/Yvij03fa4Qk>** — the shortlist is decided on this alone, so it is
+built to be checkable: every frame is a screenshot of the running service, and the narration says exactly
+what the screen shows.
+
 ## Two interchangeable backends, one set of models
 
 The reference implementation is one FastAPI service (`app/server.py`) with a SQLite ledger. A submission
