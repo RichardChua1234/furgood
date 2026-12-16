@@ -134,6 +134,14 @@ def main() -> int:
         time.sleep(0.5)
         print(f"gallery note: {cdp.js('document.getElementById(\"rank-note\").textContent')!r}")
 
+        figures = cdp.js("document.querySelectorAll('#gallery figure').length") or 0
+        wired = cdp.js("!!document.getElementById('btn-claim').onclick")
+        print(f"init sanity: gallery figures={figures} btn-claim wired={wired}  "
+              f"(a thrown init leaves both empty and looks like a dead page)")
+        if figures < 3 or not wired:
+            print("\nLIVE DEMO FAILED: the app's init() did not complete -- UI is not wired")
+            return 1
+
         ok = (api_present is False and verdict["accepted"] is True
               and ask["show_ask"] is True
               and "ACCEPTED" in (cdp.js('document.getElementById("claim-result").innerText') or ""))

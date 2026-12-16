@@ -194,9 +194,12 @@ function makePets(n = 24) {
   const out = [];
   let seed = 7;
   const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  // composition flags kept on each record for future use; the fairness queue does not rank by them
+  const FLAGS = ["focus", "eyes", "face", "near", "action", "accessory",
+                 "group", "collage", "human", "occlusion", "info", "blur"];
   for (let i = 0; i < n; i++) {
     const flags = {};
-    for (const k of Object.keys(FALLBACK_FLAGS)) flags[k] = rnd() < (FALLBACK_FLAGS[k] > 0 ? 0.55 : 0.22) ? 1 : 0;
+    for (const k of FLAGS) flags[k] = rnd() < 0.45 ? 1 : 0;
     out.push({
       id: `P-${1000 + i}`,
       name: memes[i % memes.length],
