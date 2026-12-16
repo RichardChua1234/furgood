@@ -7,6 +7,27 @@ Submission for **[PetFinder.my - AI Fur Good](https://www.kaggle.com/competition
 > moments — looking at a photo, sharing a profile, answering a quiz — into sponsor-funded micro-donations,
 > with machine learning doing real work at every step, at a running cost a shelter can actually afford.
 
+**Live demo: <https://richardchua1234.github.io/furgood/>** — open it and click; every verdict is computed
+in your browser from the exported models. No sign-in, no card, nothing to install.
+
+## Two interchangeable backends, one set of models
+
+The reference implementation is one FastAPI service (`app/server.py`) with a SQLite ledger. A submission
+that has to stay online through a two-month judging window should not depend on one container staying up,
+so the same UI also runs **fully static** (GitHub Pages, `docs/`):
+
+| | server build | static build |
+|---|---|---|
+| scoring | `app/server.py` dot product over `site/models/*.json` | `site/api.js`, same JSON, same arithmetic |
+| ledger | SQLite file, shared | `localStorage`, per visitor |
+| needs | one small VPS | nothing — a CDN |
+
+The site detects which one is present and uses it. That equivalence is **tested, not asserted**:
+`python tools/compare_backends.py` serves both, sends identical inputs down each, and diffs the verdicts
+field by field. It currently reports `ALL BACKEND COMPARISONS MATCH` across 21 fields. And
+`python tools/verify_live.py` opens the deployed URL in a real browser and checks it scores, decides and
+renders.
+
 Everything below is reproducible from this repo, and every number comes from a script in it.
 
 ## The honest part (read this first)
@@ -89,9 +110,14 @@ src/furgood/
   features.py          shared feature contracts
 app/server.py          FastAPI service: /api/claim /api/ask /api/checkout /api/ledger /api/health
 site/                  the browser app (client-side scoring, canvas-based photo coach)
+site/api.js            server-first API layer with a browser-side evaluator for the same endpoints
+docs/                  the static build published to GitHub Pages (generated from site/)
 tools/capture_frames.py   drives the live app over CDP to produce the demo frames
 tools/rebuild_demo.sh     one command: narrate → serve → capture → compose → verify the video
 tools/export_coach.py     exports coach thresholds + a real sample photo to the browser
+tools/compare_backends.py proves the server and browser paths return identical verdicts
+tools/verify_live.py      opens the deployed URL in a real browser and asserts it works
+tools/publish_pages.sh    syncs site/ to docs/ and publishes GitHub Pages
 artifacts/             metrics.json, photo_coach.json, narration.json, frames/, voice/
 ```
 
