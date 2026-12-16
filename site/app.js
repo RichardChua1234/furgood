@@ -171,7 +171,7 @@ async function runCoach() {
     `<td class="muted">${m[k] < t[k] ? "below floor" : "ok"}</td></tr>`).join("");
 
   el.innerHTML = `
-    <table class="ledger"><thead><tr><th>measurement</th><th>browser</th><th>python</th><th>vs floor</th></tr></thead>
+    <table class="measures"><thead><tr><th>measurement</th><th>browser</th><th>python</th><th>vs floor</th></tr></thead>
     <tbody>${rows}</tbody></table>
     <p class="muted">browser vs python agree to within ${delta.toFixed(4)} (canvas resampling differs slightly).
       Both are measurements of the image, not predictions about it.</p>

@@ -169,7 +169,7 @@ def main() -> None:
         cdp.shot("07_premium_checkout")
 
         # 8. the money trail
-        cdp.scroll_to(".ledger", -240)
+        cdp.scroll_to("#ledger-body", -240)
         cdp.click("#btn-refresh")
         cdp.shot("08_ledger")
         print("done — frames in", OUT)
