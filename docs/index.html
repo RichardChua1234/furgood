@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fur Good — AI fundraising for shelters &amp; rescuers</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">FG</span>
+    <div>
+      <h1>Fur Good</h1>
+      <p class="tag">Turning everyday pet-lover moments into funding for food, rescue and vet care</p>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="pill">client-side inference</span>
+    <span class="pill">sandbox payments</span>
+    <span class="pill" id="model-status">models: …</span>
+  </div>
+</header>
+
+<main>
+  <!-- 1. FAIRNESS QUEUE + FEATURED -->
+  <section class="card">
+    <h2>1 · Today's featured pets</h2>
+    <p class="muted">No appeal model here, on purpose. One was trained on real shelter photos and failed
+      honestly — it could not beat predicting the average. So pets are not ranked by guessed appeal:
+      they are ranked by <strong>how long they have waited</strong>, a number we actually know.</p>
+    <div class="row">
+      <button id="btn-rank" class="primary">Build the fairness queue (runs in your browser)</button>
+      <span id="rank-note" class="muted"></span>
+    </div>
+    <div id="gallery" class="gallery"></div>
+  </section>
+
+  <!-- 1b. PHOTO COACH — measurement, not prediction -->
+  <section class="card" id="coach">
+    <h2>2 · Photo Coach</h2>
+    <p class="muted">We can't tell a shelter which photo visitors will love — nobody honestly can at zero
+      cost per image. But we <em>can</em> measure the photograph, and say what to fix. This runs in your
+      browser on a real photo, and prints its own working next to the Python numbers so you can check it.</p>
+    <div class="row">
+      <button id="btn-coach" class="primary">Measure this photo (runs in your browser)</button>
+      <span id="coach-note" class="muted"></span>
+    </div>
+    <img id="coach-photo" class="coach-photo" src="img/coach_sample.jpg" alt="a real shelter photo">
+    <div id="coach-out"></div>
+  </section>
+
+  <!-- 2. COMMUNITY ENGAGEMENT + ABUSE FILTER -->
+  <section class="card">
+    <h2>3 · Claim a sponsor-funded micro-donation</h2>
+    <p class="muted">A share, a quiz or a photo upload earns 25¢ from a sponsor — <strong>but only for a
+      verified human</strong>. Drag the signals or load a preset to see the credibility model decide.</p>
+    <div class="row">
+      <button data-preset="human" class="ghost">Load: genuine supporter</button>
+      <button data-preset="bot" class="ghost danger">Load: farm</button>
+      <button id="btn-claim" class="primary">Submit claim</button>
+    </div>
+    <div id="claim-signals" class="signals"></div>
+    <div id="claim-result" class="result"></div>
+  </section>
+
+  <!-- 3. PROPENSITY -->
+  <section class="card">
+    <h2>4 · Who should see the ask?</h2>
+    <p class="muted">Interrupting every visitor burns goodwill. The propensity model decides who is worth
+      asking, so 1,000 asks raise 3.9× what an untargeted ask would.</p>
+    <div class="row">
+      <button data-preset-visitor="warm" class="ghost">Load: engaged visitor</button>
+      <button data-preset-visitor="cold" class="ghost">Load: bounce</button>
+      <button id="btn-ask" class="primary">Decide</button>
+    </div>
+    <div id="visitor-signals" class="signals"></div>
+    <div id="ask-result" class="result"></div>
+  </section>
+
+  <!-- 4. PREMIUM -->
+  <section class="card">
+    <h2>5 · Premium micro-tool</h2>
+    <p class="muted">A S$2 adoption-page and portrait builder that owners happily pay for. Recurring,
+      voluntary revenue that does not depend on a sponsor.</p>
+    <div class="row">
+      <button id="btn-buy" class="primary">Buy adoption-page pack (S$2.00, sandbox)</button>
+    </div>
+    <div id="buy-result" class="result"></div>
+  </section>
+
+  <!-- 5. LEDGER -->
+  <section class="card">
+    <h2>6 · The money trail</h2>
+    <p class="muted">Every simulated payment lands in one ledger, and the payout report shows exactly what a
+      shelter treasurer would receive.</p>
+    <div class="row">
+      <button id="btn-refresh" class="ghost">Refresh ledger</button>
+      <span id="totals" class="muted"></span>
+    </div>
+    <table class="ledger"><thead><tr><th>When</th><th>Type</th><th>Amount</th><th>Beneficiary</th><th>Detail</th></tr></thead>
+      <tbody id="ledger-body"></tbody></table>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Fur Good · Kaggle “PetFinder.my – AI Fur Good” · MIT licensed · no real payments, ever</span>
+</footer>
+<script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
