@@ -142,7 +142,7 @@ The design constraint is that a shelter cannot pay per request. So:
 ## Compliance
 
 No scraping or automated requests to PetFinder.my. No live payment processing. No physical merchandise.
-MIT-licensed code, no credentials in the repo or notebook. The demo video is 154 seconds and every frame
+MIT-licensed code, no credentials in the repo or notebook. The demo video is 172 seconds and every frame
 is a screenshot of the running service.
 
 ## Why we think this wins

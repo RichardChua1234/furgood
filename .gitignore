@@ -11,3 +11,7 @@ app/*.db
 __pycache__/
 *.py[cod]
 .venv/
+
+# Kaggle upload staging and the kernel push bundle (duplicates; rebuild from source)
+submission_files/
+kernel_push/
